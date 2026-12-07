@@ -1,94 +1,99 @@
-# AI Reasoning Datasets & Verification Benchmarks — Where Pure LLMs Break (`28` Open Benchmarks) [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+# AI Reasoning Datasets & Verification Benchmarks — Where Pure LLMs Break (`29` Open Benchmarks) [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Static trivia benchmarks (`MMLU`, standard `GSM8K`) saturate through pre-training memorization while hiding catastrophic reasoning failures in production. This repository curates **`28` downloadable, peer-reviewed evaluation datasets** across **abstract program synthesis, First-Order Logic, stateful tool calling, belief revision, `PDDL` planning, and `Lean 4` theorem proving** that separate genuine symbolic/hybrid reasoning from surface pattern matching.
+Static knowledge-recall benchmarks (`MMLU`, unperturbed `GSM8K`) saturate through pre-training memorization while masking structural reasoning failures in production. This repository curates **`29` peer-reviewed, downloadable evaluation suites** across **abstract program synthesis, First-Order Logic, stateful tool calling, `AGM` belief revision, `PDDL` planning, and `Lean 4` / `SMT` theorem proving** that separate verifiable neuro-symbolic reasoning from surface pattern matching.
+
+> 🤖 **Deep AI Research Synthesis — Pull Requests for Corrections & Additions Welcome:**
+> This directory (`29` benchmarks & failure-mode dossiers) was synthesized with **Deep AI Research** against primary papers and open-source benchmark repositories. If you spot an updated dataset split, repository move, license nuance, or missing contamination-free benchmark, please open a **[Pull Request](https://github.com/neurosymbolic-ai/reasoning-datasets-and-benchmarks/pulls)** or **[Issue](https://github.com/neurosymbolic-ai/reasoning-datasets-and-benchmarks/issues)** (see [`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
 > **🧭 Quick Navigation:**
-> - **🌐 Searchable Web Table (GitHub Pages):** [neurosymbolic-ai.github.io/reasoning-datasets-and-benchmarks](https://neurosymbolic-ai.github.io/reasoning-datasets-and-benchmarks/)
-> - **📊 Master CSV (`28` Benchmarks):** [`data/reasoning-benchmarks-catalog.csv`](data/reasoning-benchmarks-catalog.csv)
-> - **🐍 `GSM-Symbolic` Perturbation Demo:** [`examples/gsm_symbolic_perturbation_demo.py`](examples/gsm_symbolic_perturbation_demo.py) (`python3 examples/gsm_symbolic_perturbation_demo.py`)
-> - **🔗 `neurosymbolic-ai` Sister Repos:** [`symbolizers`](https://github.com/neurosymbolic-ai/symbolizers) · [`ontologies-and-schemas`](https://github.com/neurosymbolic-ai/ontologies-and-schemas) · [`symbolic-ai-engines`](https://github.com/neurosymbolic-ai/symbolic-ai-engines) · [`frameworks-and-architectures`](https://github.com/neurosymbolic-ai/frameworks-and-architectures) · [`mcp-and-agent-security`](https://github.com/neurosymbolic-ai/mcp-and-agent-security)
+> - **🌐 Searchable Web Matrix (GitHub Pages):** [neurosymbolic-ai.github.io/reasoning-datasets-and-benchmarks](https://neurosymbolic-ai.github.io/reasoning-datasets-and-benchmarks/)
+> - **📊 Master CSV (`29` Benchmarks):** [`data/reasoning-benchmarks-catalog.csv`](data/reasoning-benchmarks-catalog.csv)
+> - **🐍 Runnable `GSM-Symbolic` NoOp Demo:** [`examples/gsm_symbolic_perturbation_demo.py`](examples/gsm_symbolic_perturbation_demo.py) (`python3 examples/gsm_symbolic_perturbation_demo.py`)
+> - **🔗 6-Repo `neurosymbolic-ai` Stack & Companion Directories:** [`symbolizers`](https://github.com/neurosymbolic-ai/symbolizers) · [`ontologies-and-schemas`](https://github.com/neurosymbolic-ai/ontologies-and-schemas) · [`symbolic-ai-engines`](https://github.com/neurosymbolic-ai/symbolic-ai-engines) · [`frameworks-and-architectures`](https://github.com/neurosymbolic-ai/frameworks-and-architectures) · [`mcp-and-agent-security`](https://github.com/neurosymbolic-ai/mcp-and-agent-security) · [`world-ai-observatory/cpu-and-npu-edge-ai`](https://github.com/world-ai-observatory/cpu-and-npu-edge-ai)
 
 ---
 
-## List 1. Abstract & Compositional ([Deep-Dive Table →](abstract-and-compositional/arc-agi-scan-cogs-and-bbh.md))
+## List 1. Abstract & Compositional Generalization ([Deep-Dive Dossier →](abstract-and-compositional/arc-agi-scan-cogs-and-bbh.md))
 
 | Benchmark | Scale | Task Format | Pure-LLM Failure Mode | License |
 | :--- | :--- | :--- | :--- | :---: |
-| **[ARC-AGI-1 & ARC-AGI-2](https://arcprize.org/)** | `1,000+ novel visual grids` | Few-shot 2D grid transformation synthesis | Pre-trained skill memorization collapses on unseen compositional rules without test-time program search | `Apache-2.0` |
-| **[SCAN (Lake & Baroni)](https://github.com/brendenlake/SCAN)** | `20,910 command-action pairs` | Compositional navigation instruction transduction | Fails length & primitive-recombination splits ('jump twice' unseen compositions) | `MIT` |
-| **[COGS (Kim & Linzen)](https://github.com/najoungkim/COGS)** | `24k train / 21k gen` | NL sentence -> lambda-calculus semantic logical form | Breaks on deeper recursion depth & subject-to-object structural role swaps | `MIT` |
-| **[BIG-Bench Hard (BBH — Algorithmic)](https://github.com/suzgunmirac/BIG-Bench-Hard)** | `23 hard multi-step tasks` | Boolean expressions, Dyck parentheses, tracking shuffled objects | State-tracking drift past 5–7 sequential swaps without external state memory | `Apache-2.0` |
-| **[Bongard-LOGO](https://github.com/NVlabs/Bongard-LOGO)** | `12,000 procedural concept tasks` | 6 positive vs 6 negative shapes -> symbolic rule | Confuses superficial pixel similarity with exact topological/program invariants | `BSD-3` |
+| **[ARC-AGI-1 & ARC-AGI-2](https://arcprize.org/)** | `800 (v1) + 1,000+ (v2) novel visual grids` | Few-shot 2D grid transformation & rule synthesis | Pre-trained skill memorization collapses on unseen compositional transformations without test-time program search | `Apache-2.0` |
+| **[SCAN (Lake & Baroni)](https://github.com/brendenlake/SCAN)** | `20,910 command-action pairs` | Compositional navigation instruction transduction | Fails length generalization & primitive-recombination splits ('jump twice' unseen compositions) | `Open Academic` |
+| **[COGS (Kim & Linzen)](https://github.com/najoungkim/COGS)** | `24,155 train / 21,000 OOD generalization` | NL sentence -> lambda-calculus semantic logical form | Breaks on deeper CP/PP recursion depth & subject-to-object structural role swaps | `MIT` |
+| **[BIG-Bench Hard (BBH — Algorithmic)](https://github.com/suzgunmirac/BIG-Bench-Hard)** | `23 hard multi-step tasks (6,511 examples)` | Boolean expressions, Dyck parentheses & tracking shuffled objects | TC0 state-tracking drift past 5–7 sequential swaps without external symbolic state memory | `Apache-2.0 / MIT` |
+| **[Bongard-LOGO](https://github.com/NVlabs/Bongard-LOGO)** | `12,000 procedural concept tasks` | 6 positive vs 6 negative shapes -> symbolic concept rule | Confuses superficial pixel/stroke similarity with exact topological & program invariants | `MIT` |
 
 ---
 
-## List 2. Deductive & First-Order Logic ([Deep-Dive Table →](deductive-and-fol-logic/folio-prontoqa-proofwriter-and-clutrr.md))
+## List 2. Deductive, First-Order & Non-Monotonic Logic ([Deep-Dive Dossier →](deductive-and-fol-logic/folio-prontoqa-proofwriter-and-clutrr.md))
 
 | Benchmark | Scale | Task Format | Pure-LLM Failure Mode | License |
 | :--- | :--- | :--- | :--- | :---: |
-| **[FOLIO (Yale)](https://github.com/Yale-LILY/FOLIO)** | `1,430 expert NL+FOL pairs` | NL premises + parallel FOL -> True / False / Unknown | Hallucinates True/False when premises logically entail UNKNOWN (open-world) | `CC-BY-SA-4.0` |
-| **[PrOntoQA & PrOntoQA-OOD](https://github.com/asaparov/prontoqa)** | `Synthetic counterfactual ontologies` | Multi-hop Modus Ponens over fictional ontologies ('Wumpus') | World-knowledge contamination overrides explicit counterfactual axioms; unfaithful CoT leaps | `Apache-2.0` |
-| **[ProofWriter (AllenAI)](https://allenai.org/data/proofwriter)** | `500k+ 0-to-5-hop theories` | Explicit proof-tree generation under CWA & OWA | Accuracy degrades sharply at >=4 proof hops & under Open-World UNKNOWN | `CC-BY-4.0` |
-| **[LogicNLI](https://aclanthology.org/2021.emnlp-main.303/)** | `30,000 FOL-verified NLI instances` | Entailment, contradiction, neutral & paradox disentangled from commonsense | Relies on lexical overlap shortcuts rather than quantifier/negation binding | `Open` |
-| **[BoardgameQA](https://storage.googleapis.com/gresearch/BoardgameQA/BoardgameQA.zip)** | `Defeasible rulebooks + preferences` | Reasoning with contradictory rules & priority exceptions | Fails non-monotonic rule-priority overrides (solved cleanly by ASP/Defeasible logic) | `Apache-2.0` |
-| **[CLUTRR](https://github.com/facebookresearch/clutrr)** | `k=2..10 relational hops` | Kinship graph induction & compositional Horn chains | Collapses on unseen longer relational path lengths (k > 6) | `CC-BY-NC-4.0` |
-| **[StepGame](https://github.com/ZhengxiangShi/StepGame)** | `1-to-10-hop 2D spatial chains` | Multi-hop qualitative spatial coordinate deduction | Coordinate vector accumulation errors without symbolic grid/ASP grounding | `MIT` |
+| **[FOLIO (Yale LILY)](https://github.com/Yale-LILY/FOLIO)** | `1,430 expert-written NL + FOL pairs` | NL premises + parallel FOL -> True / False / Unknown | Hallucinates True/False when open-world premises logically entail only UNKNOWN | `CC-BY-SA-4.0` |
+| **[PrOntoQA & PrOntoQA-OOD](https://github.com/asaparov/prontoqa)** | `Synthetic counterfactual deduction ontologies` | Multi-hop Modus Ponens & proof-step generation over fictional ('Wumpus') ontologies | Pre-trained world-knowledge priors override counterfactual axioms; unfaithful CoT proof leaps | `Apache-2.0` |
+| **[ProofWriter (AllenAI)](https://allenai.org/data/proofwriter)** | `500,000+ 0-to-5-hop rule theories` | Explicit proof-tree generation under Closed-World (CWA) & Open-World (OWA) semantics | Accuracy degrades sharply at >=4 proof hops and under Open-World UNKNOWN entailment | `CC-BY-4.0` |
+| **[LogicNLI (EMNLP 2021)](https://aclanthology.org/2021.emnlp-main.303/)** | `30,000+ FOL-verified NLI instances` | Entailment, contradiction, neutral & paradox disentangled from commonsense | Relies on lexical-overlap shortcuts rather than nested quantifier and negation binding | `CC-BY-4.0` |
+| **[BoardgameQA (Google Research)](https://storage.googleapis.com/gresearch/BoardgameQA/BoardgameQA.zip)** | `Defeasible rulebooks + rule-priority preferences` | Multi-hop deduction under contradictory rules, missing facts & priority exceptions | Fails non-monotonic rule-priority overrides (solved cleanly by ASP / defeasible logic) | `Apache-2.0` |
+| **[CLUTRR (Meta AI)](https://github.com/facebookresearch/clutrr)** | `k=2..10 relational kinship hops` | Inductive Horn-clause rule composition over family/kinship stories | Systematic accuracy collapse on unseen longer relational path lengths (k > 6) | `CC-BY-NC-4.0` |
+| **[StepGame (AAAI 2022)](https://github.com/ShiZhengyan/StepGame)** | `1-to-10-hop 2D spatial chains + distractor noise` | Multi-hop qualitative & coordinate spatial deduction from prose | 2D offset accumulation errors and distractor confusion without symbolic grid/ASP grounding | `MIT` |
 
 ---
 
-## List 3. Tool Calling & Belief Revision ([Deep-Dive Table →](tool-calling-and-belief-revision/bfcl-taubench-and-agm-bench.md))
+## List 3. Stateful Tool Calling & Belief Revision ([Deep-Dive Dossier →](tool-calling-and-belief-revision/bfcl-taubench-and-agm-bench.md))
 
 | Benchmark | Scale | Task Format | Pure-LLM Failure Mode | License |
 | :--- | :--- | :--- | :--- | :---: |
-| **[UC Berkeley BFCL V4](https://gorilla.cs.berkeley.edu/leaderboard.html)** | `3,829 AST, multi-turn & distractor tests` | Live/multi-turn function calling, missing params, irrelevance abstention | Drops required parameters, calls distractor APIs, or hallucinates args instead of abstaining | `Apache-2.0` |
-| **[tau-bench (Sierra)](https://github.com/sierra-research/tau-bench)** | `Multi-turn retail & airline DB policies` | Stateful tool execution under strict written company policy rules | pass^8 reliability drops below 25–40% as LLMs violate refund/booking policy invariants | `MIT` |
-| **[AGM-Bench (ICLR 2026)](https://openreview.net/)** | `Single & iterated belief updates` | AGM Contraction, Revision, Inclusion & Preservation tests | Violates Inclusion/Preservation & retains retracted 'Zombie' conclusions in context | `Open` |
-| **[ToolSandbox (Apple)](https://github.com/apple/ToolSandbox)** | `Stateful Python execution milestones` | Implicit state dependencies & insufficient-information traps | Executes mutating tools before checking state preconditions | `AML / Open` |
+| **[UC Berkeley BFCL V4](https://gorilla.cs.berkeley.edu/leaderboard.html)** | `3,829 AST, live, multi-turn & irrelevance tests` | Single/parallel/multi-turn function calling, missing parameters & irrelevance abstention | Invokes distractor tools on irrelevant prompts or executes calls with missing required state preconditions | `Apache-2.0` |
+| **[tau-bench (Sierra Research)](https://github.com/sierra-research/tau-bench)** | `Multi-turn retail & airline DB policy episodes` | Stateful tool execution under written company policy invariants & simulated users | pass^8 consistency drops below 25–40% as models violate refund/booking policy preconditions | `MIT` |
+| **[AGM-Bench (OpenReview)](https://openreview.net/forum?id=2s1BujG84C)** | `2,400 single & iterated belief-revision scenarios` | Operationalizes 6 classical AGM postulates + Darwiche–Pearl iterated revision axioms | Violates Inclusion & Preservation: exhibits belief inertia ('zombie facts') and collateral deletion on iterated updates | `Open Academic` |
+| **[ToolSandbox (Apple AIML)](https://github.com/apple-aiml-research/ToolSandbox)** | `Stateful Python execution & milestone DAGs` | Implicit tool state dependencies, world-state mutations & insufficient-information traps | Executes mutating tools prematurely instead of discovering missing preconditions or abstaining | `Apple ASCL` |
 
 ---
 
-## List 4. Planning & Perturbed Math ([Deep-Dive Table →](planning-and-perturbed-math/planbench-gsm-symbolic-and-faith-and-fate.md))
+## List 4. Automated `PDDL` Planning & Perturbed Math ([Deep-Dive Dossier →](planning-and-perturbed-math/planbench-gsm-symbolic-and-faith-and-fate.md))
 
 | Benchmark | Scale | Task Format | Pure-LLM Failure Mode | License |
 | :--- | :--- | :--- | :--- | :---: |
-| **[PlanBench (Kambhampati / Yochan)](https://github.com/karthikv792/LLMs-Planning)** | `IPC Blocksworld, Logistics & Mystery` | Plan generation, optimality, replanning & verification | Standalone LLMs hallucinate illegal precondition transitions (collapses to <5% on Mystery Blocksworld) | `MIT` |
-| **[Mystery Blocksworld](https://github.com/karthikv792/LLMs-Planning)** | `Isomorphic PDDL with randomized names` | Exact same STRIPS logic with English nouns masked | Proves LLMs rely on surface word memorization rather than symbolic state-space search | `MIT` |
-| **[GSM-Symbolic (Apple)](https://github.com/apple/ml-gsm-symbolic)** | `5,000+ symbolic math instantiations + NoOp` | Parameterized GSM8K templates + irrelevant NoOp clauses | Up to 65% accuracy drop when a single irrelevant numeric sentence ('NoOp') is added! | `MIT` |
-| **[Faith and Fate (Dziri et al.)](https://github.com/nouhadziri/faith-and-fate)** | `Multi-digit multiplication, logic grid & DP` | Scaling reasoning graph width & depth systematically | Exponential accuracy decay p^k as computation-graph depth exceeds training distribution | `MIT` |
-| **[LiveCodeBench](https://livecodebench.github.io/)** | `Continuously updated LeetCode/AtCoder/Codeforces` | Contamination-free algorithmic synthesis, repair & execution | Exposes huge gap between memorized pre-cutoff code and novel algorithmic invariants | `MIT` |
+| **[PlanBench (Kambhampati / ASU Yochan)](https://github.com/karthikv792/LLMs-Planning)** | `IPC Blocksworld, Logistics & Depots PDDL suites` | Plan generation, cost optimality, replanning, plan verification & execution simulation | Standalone LLMs hallucinate illegal action preconditions without an external PDDL planner/verifier | `MIT` |
+| **[Mystery Blocksworld (Obfuscated PDDL)](https://github.com/karthikv792/LLMs-Planning)** | `Isomorphic Blocksworld PDDL with masked predicate names` | Exact STRIPS state-space planning with English domain cues removed | Collapses near 0–5% accuracy, proving pure LLMs rely on lexical domain familiarity rather than symbolic search | `MIT` |
+| **[GSM-Symbolic (Apple AIML, ICLR 2025)](https://github.com/apple-aiml-research/ml-gsm-symbolic)** | `5,000+ symbolic math instantiations + GSM-NoOp` | Parameterized GSM8K templates + causally irrelevant numeric ('NoOp') clauses | High variance across variable renamings and up to 65% accuracy collapse when a single NoOp clause is appended | `Apple ASCL (MIT base)` |
+| **[Faith and Fate (Dziri et al., NeurIPS 2023)](https://github.com/nouhadziri/faith-and-fate)** | `Controlled width/depth multiplication, logic grid & DP graphs` | Systematic scaling of compositional computation-graph width and depth | Exponential accuracy decay p^k as computation-graph depth exceeds pre-trained subgraph memorization | `MIT` |
+| **[LiveCodeBench](https://livecodebench.github.io/)** | `Continuously timestamped LeetCode, AtCoder & Codeforces tasks` | Contamination-audited code synthesis, self-repair, test-output prediction & execution | Exposes sharp generalization drop on post-cutoff algorithmic invariants without execution-guided repair | `MIT` |
 
 ---
 
-## List 5. Formal Proofs & Hybrid Tabular ([Deep-Dive Table →](formal-math-and-tabular/minif2f-putnambench-smtcomp-and-finqa.md))
+## List 5. Formal Proofs (`Lean 4` / `SMT`) & Hybrid Tabular / SQL ([Deep-Dive Dossier →](formal-math-and-tabular/minif2f-putnambench-smtcomp-and-finqa.md))
 
 | Benchmark | Scale | Task Format | Pure-LLM Failure Mode | License |
 | :--- | :--- | :--- | :--- | :---: |
-| **[MiniF2F (Lean 4 / Isabelle / Metamath)](https://github.com/facebookresearch/miniF2F)** | `488 Olympiad & undergrad theorems` | Formal kernel-checked mathematical proof synthesis | Single-pass LLMs emit ill-typed tactics without compiler/kernel search feedback | `MIT` |
-| **[PutnamBench (Lean 4 / Rocq / Isabelle)](https://github.com/trishullab/PutnamBench)** | `1,700+ formal Putnam competition formalizations` | Collegiate competition proof synthesis | <10% pass@1 for pure LLMs without formal tactic search | `MIT` |
-| **[ProofNet](https://github.com/zhangir-azerbayev/ProofNet)** | `371 undergraduate pure math theorems` | Autoformalization & Lean proof synthesis (analysis, algebra, topology) | Autoformalization silently alters quantifiers, producing vacuous theorems | `MIT` |
-| **[SMT-COMP Benchmarks (SMT-LIB)](https://smt-comp.github.io/)** | `100,000+ industrial SMT-LIB2 formulas` | QF_LIA, QF_BV, QF_SLIA, NRA satisfiability & UNSAT cores | LLMs guess SAT/UNSAT near random chance on >20-variable arithmetic constraints | `Open` |
-| **[TAT-QA](https://github.com/NExTplusplus/TAT-QA)** | `16,552 financial report table+text QA` | Span extraction + unit scale + exact ratio/difference arithmetic | Unit-scale errors (millions vs thousands) & float rounding without symbolic operators | `MIT` |
-| **[FinQA & ConvFinQA](https://github.com/czyssrs/FinQA)** | `8,281 S&P 500 earnings math programs` | Multi-step nested financial DSL program synthesis | Token-level arithmetic drifts on multi-step nested ratios | `MIT` |
-| **[Spider 2.0 & BIRD-SQL](https://bird-bench.github.io/)** | `12,751 dirty enterprise DB Text-to-SQL queries` | Multi-join SQL synthesis with domain knowledge rules | Hallucinates column semantics & division-by-zero / NULL join semantics without schema ontologies | `CC-BY-SA-4.0` |
+| **[MiniF2F (Lean 4 / Isabelle / Metamath)](https://github.com/facebookresearch/miniF2F)** | `488 Olympiad, AMC, AIME & undergraduate theorems` | Formal proof-kernel-verified mathematical tactic synthesis | Single-pass LLMs emit ill-typed or non-terminating tactics without interactive proof-kernel feedback | `MIT` |
+| **[PutnamBench (Lean 4 / Isabelle / Rocq)](https://github.com/trishullab/PutnamBench)** | `640+ Putnam problems (~1,700+ multi-prover formalizations)` | Collegiate competition proof synthesis & natural-valued answer verification | <10% single-pass solve rate for pure LLMs without MCTS / symbolic tactic search | `Apache-2.0 / MIT` |
+| **[ProofNet](https://github.com/zhangir-azerbayev/ProofNet)** | `371 undergraduate pure math theorems` | NL-to-Lean autoformalization & formal proof synthesis across analysis, algebra & topology | Autoformalization silently flips quantifiers or hypotheses, yielding vacuous or unprovable statements | `MIT` |
+| **[SMT-COMP Benchmarks (SMT-LIB)](https://smt-comp.github.io/)** | `100,000+ industrial & verification SMT-LIB2 formulas` | QF_LIA, QF_LRA, QF_BV, QF_SLIA & NRA satisfiability + UNSAT core extraction | Autoregressive token guessing approaches random chance on >20-variable linear/bit-vector systems | `Open / Multi-License` |
+| **[TAT-QA (ACL 2021)](https://github.com/NExTplusplus/TAT-QA)** | `16,552 QA pairs over 2,757 hybrid financial reports` | Table+prose span extraction, unit-scale detection & exact ratio/difference arithmetic | Unit-scale confusion (thousands vs millions) & floating-point drift without TAGOP-style host arithmetic | `MIT` |
+| **[FinQA & ConvFinQA](https://github.com/czyssrs/FinQA)** | `8,281 S&P 500 earnings QA pairs with executable DSL programs` | Multi-step nested financial DSL program synthesis over earnings tables & notes | Direct token arithmetic drifts on nested percentage-change ratios unless compiled to a symbolic DSL | `MIT` |
+| **[BIRD-SQL](https://bird-bench.github.io/)** | `12,751 Text-to-SQL pairs across 95 dirty databases (33.4 GB)` | Multi-join SQL synthesis requiring external domain-knowledge formulas & dirty-value handling | Hallucinates join paths, NULL/division-by-zero handling & business KPIs without explicit domain ontologies | `CC-BY-SA-4.0` |
+| **[Spider 2.0 (ICLR 2025 Oral)](https://github.com/xlang-ai/Spider2)** | `632 real enterprise Snowflake / BigQuery / dbt workflows` | 100+-line multi-step SQL & codebase navigation over 1,000+-column enterprise schemas | Severe schema-linking & multi-CTE drift without governed semantic layers and execution feedback | `CC-BY-SA-4.0` |
 
 ---
 
 ## Subdirectory Index
-- **[`abstract-and-compositional/arc-agi-scan-cogs-and-bbh.md`](abstract-and-compositional/arc-agi-scan-cogs-and-bbh.md)** — Abstract Reasoning & Compositional Generalization Benchmarks (ARC-AGI, SCAN, COGS, BBH, Bongard-LOGO)
-- **[`deductive-and-fol-logic/folio-prontoqa-proofwriter-and-clutrr.md`](deductive-and-fol-logic/folio-prontoqa-proofwriter-and-clutrr.md)** — Formal Deductive, FOL & Non-Monotonic Logic Benchmarks (FOLIO, PrOntoQA, ProofWriter, BoardgameQA, CLUTRR)
-- **[`tool-calling-and-belief-revision/bfcl-taubench-and-agm-bench.md`](tool-calling-and-belief-revision/bfcl-taubench-and-agm-bench.md)** — Deterministic Tool Calling, Policy Compliance & Belief Revision Benchmarks (BFCL V4, tau-bench, AGM-Bench, ToolSandbox)
-- **[`planning-and-perturbed-math/planbench-gsm-symbolic-and-faith-and-fate.md`](planning-and-perturbed-math/planbench-gsm-symbolic-and-faith-and-fate.md)** — Automated PDDL Planning & Symbolic Math Perturbation Benchmarks (PlanBench, Mystery Blocksworld, GSM-Symbolic)
-- **[`formal-math-and-tabular/minif2f-putnambench-smtcomp-and-finqa.md`](formal-math-and-tabular/minif2f-putnambench-smtcomp-and-finqa.md)** — Formal Theorem Proving (Lean 4) & Hybrid Financial/SQL Verification Benchmarks (MiniF2F, PutnamBench, TAT-QA, FinQA, BIRD)
+- **[`abstract-and-compositional/arc-agi-scan-cogs-and-bbh.md`](abstract-and-compositional/arc-agi-scan-cogs-and-bbh.md)** — Abstract Program Synthesis, Length Generalization & `TC0` State-Tracking Benchmarks (`ARC-AGI`, `SCAN`, `COGS`, `BBH`, `Bongard-LOGO`)
+- **[`deductive-and-fol-logic/folio-prontoqa-proofwriter-and-clutrr.md`](deductive-and-fol-logic/folio-prontoqa-proofwriter-and-clutrr.md)** — Open-World First-Order Logic, Counterfactual Ontologies & Defeasible Rule Benchmarks (`FOLIO`, `PrOntoQA`, `ProofWriter`, `BoardgameQA`, `CLUTRR`, `StepGame`)
+- **[`tool-calling-and-belief-revision/bfcl-taubench-and-agm-bench.md`](tool-calling-and-belief-revision/bfcl-taubench-and-agm-bench.md)** — Multi-Turn Function Calling, Policy Invariants & `AGM` Belief Revision Benchmarks (`BFCL V4`, `tau-bench`, `AGM-Bench`, `ToolSandbox`)
+- **[`planning-and-perturbed-math/planbench-gsm-symbolic-and-faith-and-fate.md`](planning-and-perturbed-math/planbench-gsm-symbolic-and-faith-and-fate.md)** — Classical `PDDL` Planning, Obfuscated STRIPS & `NoOp` Perturbed Math (`PlanBench`, `Mystery Blocksworld`, `GSM-Symbolic`, `Faith and Fate`, `LiveCodeBench`)
+- **[`formal-math-and-tabular/minif2f-putnambench-smtcomp-and-finqa.md`](formal-math-and-tabular/minif2f-putnambench-smtcomp-and-finqa.md)** — Kernel-Checked Theorem Proving & Enterprise Tabular/SQL Verification (`MiniF2F`, `PutnamBench`, `ProofNet`, `SMT-COMP`, `TAT-QA`, `FinQA`, `BIRD-SQL`, `Spider 2.0`)
 - **[`examples/gsm_symbolic_perturbation_demo.py`](examples/gsm_symbolic_perturbation_demo.py)** · **[`data/reasoning-benchmarks-catalog.csv`](data/reasoning-benchmarks-catalog.csv)** · **[`CONTRIBUTING.md`](CONTRIBUTING.md)** · **[`CITATION.cff`](CITATION.cff)** · **[`LICENSE`](LICENSE)**
 
 ---
 
 ## Selected Literature on Contamination-Proof Reasoning Benchmarks & Complexity Ceilings
 
-- **[Mirzadeh, I. et al. (Apple ML Research, ICLR 2025) — GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in LLMs](https://arxiv.org/abs/2410.05229)** — Demonstrating sharp accuracy collapse under symbolic variable/clause perturbations.
-- **[Merrill, W. & Sabharwal, A. (TACL) — The Expressive Power of Transformers with Chain of Thought](https://arxiv.org/abs/2310.07923)** — Formal circuit-complexity bounds (`TC0` vs. bounded/unbounded scratchpad steps).
-- **[Patil, S. et al. (UC Berkeley) — Gorilla & Berkeley Function-Calling Leaderboard (BFCL)](https://gorilla.cs.berkeley.edu/leaderboard.html)** — AST-verified multi-turn and parallel tool-calling evaluation across open and proprietary models.
-- **[Formal Complexity Ceilings & Convergence Limits of Pure Autoregressive LLMs](https://www.iunera.com/kraken/neuro-symbolic-ai/general-limitations-of-llms-convergence-and-logic-ceiling/)** — Synthesizing hallucination lower bounds, multi-hop error compounding, and state-tracking ceilings.
-- **[Chain-of-Thought & World Models vs. Verifiable Neuro-Symbolic Deduction](https://www.iunera.com/kraken/neuro-symbolic-ai/reasoning-models-cot-and-world-models-vs-neuro-symbolic-ai/)** — Why test-time token sampling requires external formal verifiers on non-memorized reasoning distributions.
-- **[Empirical Multi-Step BFCL Tool-Call & Neuro-Symbolic Manifold Evaluation](https://www.iunera.com/kraken/machine-learning-ai/what-a-neuro-symbolic-bfcl-ai-test-revealed-about-the-anthropic-ipo/)** — Comparing raw frontier LLM function-calling against sub-1B local models governed by a symbolic manifold.
-- **[Local Neuro-Symbolic Benchmark & Execution Harness (YPipe)](https://ypipe.com/)** — Reproducible local runtime for evaluating multi-step tool chains and formal rule satisfaction on CPU.
+- **[Mirzadeh, I. et al. (Apple ML Research, ICLR 2025) — GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in LLMs](https://arxiv.org/abs/2410.05229)** — Demonstrating high variance under variable renaming and up to 65% accuracy collapse under NoOp distractor clauses.
+- **[Merrill, W. & Sabharwal, A. (TACL / arXiv:2310.07923) — The Expressive Power of Transformers with Chain of Thought](https://arxiv.org/abs/2310.07923)** — Formal circuit-complexity bounds contrasting constant-depth TC0 forward passes against bounded and unbounded scratchpad steps.
+- **[Patil, S. et al. (UC Berkeley) — Gorilla & Berkeley Function-Calling Leaderboard (BFCL V4)](https://gorilla.cs.berkeley.edu/leaderboard.html)** — AST- and state-verified single-turn, parallel, live-irrelevance, and multi-turn tool-calling benchmark suite.
+- **[Kambhampati, S. et al. (ICML 2024, arXiv:2402.01817) — LLMs Can't Plan, But Can Help Planning in LLM-Modulo Frameworks](https://arxiv.org/abs/2402.01817)** — PlanBench & Mystery Blocksworld evidence motivating external symbolic verifiers around neural proposal generators.
+- **[Formal Complexity Ceilings & Convergence Limits of Pure Autoregressive LLMs](https://www.iunera.com/kraken/neuro-symbolic-ai/general-limitations-of-llms-convergence-and-logic-ceiling/)** — Synthesizing hallucination lower bounds, multi-hop p^k error compounding, and TC0 state-tracking ceilings.
+- **[Chain-of-Thought & World Models vs. Verifiable Neuro-Symbolic Deduction](https://www.iunera.com/kraken/neuro-symbolic-ai/reasoning-models-cot-and-world-models-vs-neuro-symbolic-ai/)** — Why test-time CoT token sampling still requires deterministic formal verifiers on out-of-distribution reasoning tasks.
+- **[Empirical Multi-Step BFCL V4 Tool-Call & Neuro-Symbolic Manifold Evaluation](https://www.iunera.com/kraken/machine-learning-ai/what-a-neuro-symbolic-bfcl-ai-test-revealed-about-the-anthropic-ipo/)** — Benchmark breakdown comparing raw LLM function-calling against sub-1B local models gated by Datalog precondition guards.
+- **[Local Neuro-Symbolic Benchmark & CPU Execution Harness Reference (YPipe)](https://ypipe.com/)** — Local-first JVM + native runtime for evaluating multi-step tool chains, ONNX symbolizers, and Datalog rule guards on CPU.
