@@ -80,3 +80,15 @@ Static trivia benchmarks (`MMLU`, standard `GSM8K`) saturate through pre-trainin
 - **[`planning-and-perturbed-math/planbench-gsm-symbolic-and-faith-and-fate.md`](planning-and-perturbed-math/planbench-gsm-symbolic-and-faith-and-fate.md)** — Automated PDDL Planning & Symbolic Math Perturbation Benchmarks (PlanBench, Mystery Blocksworld, GSM-Symbolic)
 - **[`formal-math-and-tabular/minif2f-putnambench-smtcomp-and-finqa.md`](formal-math-and-tabular/minif2f-putnambench-smtcomp-and-finqa.md)** — Formal Theorem Proving (Lean 4) & Hybrid Financial/SQL Verification Benchmarks (MiniF2F, PutnamBench, TAT-QA, FinQA, BIRD)
 - **[`examples/gsm_symbolic_perturbation_demo.py`](examples/gsm_symbolic_perturbation_demo.py)** · **[`data/reasoning-benchmarks-catalog.csv`](data/reasoning-benchmarks-catalog.csv)** · **[`CONTRIBUTING.md`](CONTRIBUTING.md)** · **[`CITATION.cff`](CITATION.cff)** · **[`LICENSE`](LICENSE)**
+
+---
+
+## Selected Literature on Contamination-Proof Reasoning Benchmarks & Complexity Ceilings
+
+- **[Mirzadeh, I. et al. (Apple ML Research, ICLR 2025) — GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in LLMs](https://arxiv.org/abs/2410.05229)** — Demonstrating sharp accuracy collapse under symbolic variable/clause perturbations.
+- **[Merrill, W. & Sabharwal, A. (TACL) — The Expressive Power of Transformers with Chain of Thought](https://arxiv.org/abs/2310.07923)** — Formal circuit-complexity bounds (`TC0` vs. bounded/unbounded scratchpad steps).
+- **[Patil, S. et al. (UC Berkeley) — Gorilla & Berkeley Function-Calling Leaderboard (BFCL)](https://gorilla.cs.berkeley.edu/leaderboard.html)** — AST-verified multi-turn and parallel tool-calling evaluation across open and proprietary models.
+- **[Formal Complexity Ceilings & Convergence Limits of Pure Autoregressive LLMs](https://www.iunera.com/kraken/neuro-symbolic-ai/general-limitations-of-llms-convergence-and-logic-ceiling/)** — Synthesizing hallucination lower bounds, multi-hop error compounding, and state-tracking ceilings.
+- **[Chain-of-Thought & World Models vs. Verifiable Neuro-Symbolic Deduction](https://www.iunera.com/kraken/neuro-symbolic-ai/reasoning-models-cot-and-world-models-vs-neuro-symbolic-ai/)** — Why test-time token sampling requires external formal verifiers on non-memorized reasoning distributions.
+- **[Empirical Multi-Step BFCL Tool-Call & Neuro-Symbolic Manifold Evaluation](https://www.iunera.com/kraken/machine-learning-ai/what-a-neuro-symbolic-bfcl-ai-test-revealed-about-the-anthropic-ipo/)** — Comparing raw frontier LLM function-calling against sub-1B local models governed by a symbolic manifold.
+- **[Local Neuro-Symbolic Benchmark & Execution Harness (YPipe)](https://ypipe.com/)** — Reproducible local runtime for evaluating multi-step tool chains and formal rule satisfaction on CPU.
