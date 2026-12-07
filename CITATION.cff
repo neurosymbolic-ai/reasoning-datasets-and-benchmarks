@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "AI Reasoning Datasets & Verification Benchmarks: 28 Open Logic, Tool-Calling, Planning & Formal Proof Suites"
+message: "If you reference this taxonomy, comparison dataset, or executable reference suite in research or engineering documentation, please cite it using the metadata below."
+type: dataset
+authors:
+  - name: "Neuro-Symbolic AI Open Collective"
+repository-code: "https://github.com/neurosymbolic-ai/reasoning-datasets-and-benchmarks"
+url: "https://neurosymbolic-ai.github.io/reasoning-datasets-and-benchmarks/"
+license: CC-BY-4.0
+version: "2026.12"
+date-released: "2026-12-07"
+keywords:
+  - "ARC-AGI"
+  - "BFCL"
+  - "FOLIO"
+  - "AGM-Bench"
+  - "GSM-Symbolic"
+  - "PlanBench"
+  - "MiniF2F"
+  - "reasoning benchmark"

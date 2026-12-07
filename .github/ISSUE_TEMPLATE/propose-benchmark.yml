@@ -1,0 +1,17 @@
+name: "📊 Propose a Reasoning Dataset or Verification Benchmark"
+description: "Suggest an open dataset testing logic, planning, tool calling, math proofs, or belief revision."
+title: "[Benchmark]: "
+labels: ["dataset", "benchmark"]
+body:
+  - type: input
+    id: dataset
+    attributes:
+      label: Benchmark Name & Official Repo / Hugging Face URL
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Task Format, Size, License & Baseline LLM Failure Mode
+    validations:
+      required: true

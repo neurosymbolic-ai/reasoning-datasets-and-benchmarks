@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://neurosymbolic-ai.github.io/reasoning-datasets-and-benchmarks/</loc><lastmod>2026-12-07</lastmod><priority>1.0</priority></url>
+  <url><loc>https://neurosymbolic-ai.github.io/reasoning-datasets-and-benchmarks/guides/arc-agi-scan-cogs-and-bbh.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://neurosymbolic-ai.github.io/reasoning-datasets-and-benchmarks/guides/folio-prontoqa-proofwriter-and-clutrr.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://neurosymbolic-ai.github.io/reasoning-datasets-and-benchmarks/guides/bfcl-taubench-and-agm-bench.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://neurosymbolic-ai.github.io/reasoning-datasets-and-benchmarks/guides/planbench-gsm-symbolic-and-faith-and-fate.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://neurosymbolic-ai.github.io/reasoning-datasets-and-benchmarks/guides/minif2f-putnambench-smtcomp-and-finqa.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+</urlset>
