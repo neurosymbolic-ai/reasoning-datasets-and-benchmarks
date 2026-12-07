@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://neurosymbolic-ai.github.io/reasoning-datasets-and-benchmarks/sitemap.xml
